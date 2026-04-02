@@ -1,9 +1,4 @@
-//
-//  Book_SearchApp.swift
-//  Book Search
-//
-//  Created by Sofia Robles on 4/2/26.
-//
+
 
 import SwiftUI
 

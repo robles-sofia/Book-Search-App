@@ -1,39 +1,23 @@
-import SwiftUI
 import Foundation
 
-class BookAPIService {
+protocol BookAPIServiceProtocol {
+    func searchBooks(query: String) async throws -> [Book]
+}
+
+final class BookAPIService: BookAPIServiceProtocol {
     func searchBooks(query: String) async throws -> [Book] {
-        let formattedQuery = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        let urlString = "https://openlibrary.org/search.json?q=\(formattedQuery)"
-        
-        guard let url = URL(string: urlString) else {
-            return []
+        guard let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "https://openlibrary.org/search.json?q=\(encoded)") else {
+            throw URLError(.badURL)
         }
-        
-        let (data, _) = try await URLSession.shared.data(from: url)
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+
         let decoded = try JSONDecoder().decode(OpenLibrarySearchResponse.self, from: data)
-        
-        return decoded.docs.map { doc in
-            Book(
-                id: doc.key,
-                title: doc.title,
-                authors: doc.author_name ?? [],
-                publisher: doc.publisher?.first,
-                coverURL: doc.cover_i != nil ? "https://covers.openlibrary.org/b/id/\(doc.cover_i!)-M.jpg" : nil
-            )
-        }
+        return decoded.docs.map { $0.toBook() }
     }
-}
-
-//API response models
-struct OpenLibraryResponse: Codable {
-    let docs: [BookDoc]
-}
-
-struct BookDoc: Codable {
-    let key: String
-    let title: String
-    let author_name: [String]?
-    let publisher: [String]?
-    let cover_i: Int?
 }

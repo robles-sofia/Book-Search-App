@@ -6,13 +6,33 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A9C538132F81F3AF00BBF4EB /* BookEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C538122F81F3AF00BBF4EB /* BookEntity+CoreDataProperties.swift */; };
+		A9C538142F81F3AF00BBF4EB /* BookEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C538112F81F3AF00BBF4EB /* BookEntity+CoreDataClass.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		A9C5379A2F7ECB7E00BBF4EB /* Book Search.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Book Search.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9C538112F81F3AF00BBF4EB /* BookEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
+		A9C538122F81F3AF00BBF4EB /* BookEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BookEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A9C538152F81F44C00BBF4EB /* Exceptions for "Book Search" folder in "Book Search" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				BookModel.xcdatamodeld,
+			);
+			target = A9C537992F7ECB7E00BBF4EB /* Book Search */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A9C5379C2F7ECB7E00BBF4EB /* Book Search */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A9C538152F81F44C00BBF4EB /* Exceptions for "Book Search" folder in "Book Search" target */,
+			);
 			path = "Book Search";
 			sourceTree = "<group>";
 		};
@@ -32,6 +52,8 @@
 		A9C537912F7ECB7E00BBF4EB = {
 			isa = PBXGroup;
 			children = (
+				A9C538112F81F3AF00BBF4EB /* BookEntity+CoreDataClass.swift */,
+				A9C538122F81F3AF00BBF4EB /* BookEntity+CoreDataProperties.swift */,
 				A9C5379C2F7ECB7E00BBF4EB /* Book Search */,
 				A9C5379B2F7ECB7E00BBF4EB /* Products */,
 			);
@@ -119,6 +141,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A9C538132F81F3AF00BBF4EB /* BookEntity+CoreDataProperties.swift in Sources */,
+				A9C538142F81F3AF00BBF4EB /* BookEntity+CoreDataClass.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,6 +275,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FKMJ5AB32S;
@@ -268,6 +293,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sofia.Book-Search";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -283,6 +309,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = FKMJ5AB32S;
@@ -300,6 +327,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.sofia.Book-Search";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
